@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harvi Biogenics — Cordyceps, Exported with Proof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #0E1A16;
+    --paper: #F7F5EF;
+    --amber: #C2742C;
+    --amber-bright: #D98A3D;
+    --sage: #5C6F62;
+    --line: #D8D2C2;
+    --surface-dark: #1F2E27;
+    --surface-dark-2: #16241D;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img, svg{ display:block; max-width:100%; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--amber);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px;
+    height:1px;
+    background:var(--amber);
+    display:inline-block;
+  }
+
+  :focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:3px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(247,245,239,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:78px;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .logo .mark{
+    width:26px; height:26px;
+  }
+  .navlinks{
+    display:flex;
+    gap:36px;
+    font-size:14px;
+    font-weight:500;
+  }
+  .navlinks a{
+    color:var(--sage);
+    transition:color .2s ease;
+  }
+  .navlinks a:hover{ color:var(--ink); }
+  .nav-cta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    background:var(--ink);
+    color:var(--paper);
+    padding:11px 20px;
+    border-radius:2px;
+    transition:background .2s ease;
+  }
+  .nav-cta:hover{ background:var(--amber); }
+
+  @media (max-width:860px){
+    .navlinks{ display:none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink);
+    color:var(--paper);
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--surface-dark);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    align-items:center;
+    min-height:640px;
+    gap:40px;
+  }
+  .hero-copy{
+    position:relative;
+    z-index:2;
+    padding:80px 0;
+  }
+  .hero h1{
+    font-size:clamp(40px, 5.4vw, 68px);
+    line-height:1.04;
+    margin-bottom:26px;
+    max-width:11ch;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--amber-bright);
+  }
+  .hero p{
+    font-size:17px;
+    color:#C8D2CB;
+    max-width:46ch;
+    margin-bottom:38px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .btn-primary{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    background:var(--amber);
+    color:var(--ink);
+    padding:15px 26px;
+    border-radius:2px;
+    font-weight:600;
+    transition:background .2s ease, transform .2s ease;
+    display:inline-block;
+  }
+  .btn-primary:hover{ background:var(--amber-bright); transform:translateY(-1px); }
+  .btn-secondary{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    border:1px solid #3C4A42;
+    color:var(--paper);
+    padding:15px 26px;
+    border-radius:2px;
+    transition:border-color .2s ease;
+    display:inline-block;
+  }
+  .btn-secondary:hover{ border-color:var(--amber-bright); }
+
+  .hero-art{
+    position:relative;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .hero-art svg{ width:100%; height:auto; max-width:480px; }
+
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; min-height:auto; }
+    .hero-art{ padding-bottom:40px; order:-1; }
+    .hero-copy{ padding:48px 0 56px; }
+  }
+
+  /* ---------- CERT STRIP ---------- */
+  .strip{
+    background:var(--surface-dark);
+    color:#A9B8AE;
+    border-bottom:1px solid #2A3A32;
+    overflow:hidden;
+  }
+  .strip-track{
+    display:flex;
+    gap:64px;
+    padding:18px 0;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    white-space:nowrap;
+    animation:scroll 28s linear infinite;
+    width:max-content;
+  }
+  .strip-track span{ display:flex; align-items:center; gap:10px; }
+  .strip-track span::before{ content:"●"; color:var(--amber); font-size:7px; }
+  @keyframes scroll{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .strip-track{ animation:none; flex-wrap:wrap; }
+  }
+
+  /* ---------- SECTION COMMON ---------- */
+  section{ padding:110px 0; }
+  .section-head{
+    max-width:680px;
+    margin-bottom:64px;
+  }
+  .section-head h2{
+    font-size:clamp(30px,3.4vw,42px);
+    line-height:1.12;
+  }
+  .section-head p{
+    color:var(--sage);
+    font-size:16px;
+    margin-top:18px;
+    max-width:54ch;
+  }
+
+  /* ---------- SPECIMEN CARDS ---------- */
+  .specimens{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .specimen{
+    background:var(--paper);
+    padding:40px 32px 32px;
+    display:flex;
+    flex-direction:column;
+  }
+  .specimen-art{
+    height:140px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    margin-bottom:28px;
+  }
+  .specimen-art svg{ height:130px; width:auto; }
+  .specimen-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--amber);
+    margin-bottom:10px;
+  }
+  .specimen h3{
+    font-size:23px;
+    margin-bottom:6px;
+  }
+  .specimen .latin{
+    font-style:italic;
+    color:var(--sage);
+    font-size:14px;
+    margin-bottom:22px;
+  }
+  .spec-sheet{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    border-top:1px solid var(--line);
+    padding-top:18px;
+    margin-top:auto;
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+  }
+  .spec-row{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    color:var(--sage);
+  }
+  .spec-row b{
+    color:var(--ink);
+    font-weight:600;
+  }
+
+  @media (max-width:900px){
+    .specimens{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- PROCESS ---------- */
+  .process-dark{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .process-dark .section-head p{ color:#9FB0A6; }
+  .process-list{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:0;
+    border-top:1px solid #2A3A32;
+  }
+  .process-step{
+    padding:32px 22px 0 0;
+    border-right:1px solid #2A3A32;
+    position:relative;
+  }
+  .process-step:last-child{ border-right:none; padding-right:0; }
+  .process-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--amber);
+    margin-bottom:18px;
+    display:block;
+  }
+  .process-step h4{
+    font-size:17px;
+    margin-bottom:10px;
+    font-weight:500;
+  }
+  .process-step p{
+    font-size:13.5px;
+    color:#9FB0A6;
+    line-height:1.55;
+  }
+  @media (max-width:900px){
+    .process-list{ grid-template-columns:1fr 1fr; }
+    .process-step{ border-right:none; border-bottom:1px solid #2A3A32; padding:28px 0; }
+  }
+  @media (max-width:560px){
+    .process-list{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- CAPACITY / DATA BLOCK ---------- */
+  .capacity{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:start;
+  }
+  .capacity-stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .stat{
+    background:var(--paper);
+    padding:30px 26px;
+  }
+  .stat .num{
+    font-family:'Fraunces', serif;
+    font-size:36px;
+    color:var(--amber);
+    margin-bottom:6px;
+    line-height:1;
+  }
+  .stat .label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--sage);
+  }
+  .capacity-copy p{
+    color:var(--sage);
+    margin-bottom:18px;
+    font-size:15.5px;
+  }
+  .capacity-copy p:last-child{ margin-bottom:0; }
+
+  @media (max-width:860px){
+    .capacity{ grid-template-columns:1fr; gap:40px; }
+  }
+
+  /* ---------- CERTIFICATIONS GRID ---------- */
+  .cert-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .cert-cell{
+    background:var(--paper);
+    padding:30px 24px;
+  }
+  .cert-cell .code{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--amber);
+    margin-bottom:14px;
+  }
+  .cert-cell h4{
+    font-size:16.5px;
+    font-weight:500;
+    margin-bottom:8px;
+  }
+  .cert-cell p{
+    font-size:13px;
+    color:var(--sage);
+    line-height:1.5;
+  }
+  @media (max-width:860px){
+    .cert-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:560px){
+    .cert-grid{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:var(--surface-dark-2);
+    color:var(--paper);
+  }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:72px;
+  }
+  .contact-info .eyebrow{ color:var(--amber-bright); }
+  .contact h2{
+    font-size:clamp(28px,3vw,38px);
+    margin-bottom:20px;
+    max-width:14ch;
+  }
+  .contact-info p{
+    color:#9FB0A6;
+    font-size:15.5px;
+    margin-bottom:32px;
+    max-width:42ch;
+  }
+  .contact-detail{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13.5px;
+    color:#C8D2CB;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .contact-detail span{ color:#6B7E72; display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:3px;}
+
+  form{
+    background:var(--surface-dark);
+    border:1px solid #2A3A32;
+    padding:40px;
+    border-radius:3px;
+  }
+  .form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-bottom:18px;
+  }
+  .field{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .field.full{ grid-column:1 / -1; }
+  label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:#9FB0A6;
+  }
+  input, select, textarea{
+    background:var(--surface-dark-2);
+    border:1px solid #324138;
+    color:var(--paper);
+    padding:12px 14px;
+    font-family:'Inter', sans-serif;
+    font-size:14px;
+    border-radius:2px;
+    transition:border-color .2s ease;
+  }
+  input:focus, select:focus, textarea:focus{
+    border-color:var(--amber);
+    outline:none;
+  }
+  textarea{ resize:vertical; min-height:90px; }
+  .submit-btn{
+    width:100%;
+    margin-top:8px;
+    background:var(--amber);
+    color:var(--ink);
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    font-weight:600;
+    padding:15px;
+    border:none;
+    border-radius:2px;
+    cursor:pointer;
+    transition:background .2s ease;
+  }
+  .submit-btn:hover{ background:var(--amber-bright); }
+  .form-note{
+    font-size:12px;
+    color:#6B7E72;
+    margin-top:14px;
+  }
+
+  @media (max-width:860px){
+    .contact-grid{ grid-template-columns:1fr; gap:40px; }
+    .form-row{ grid-template-columns:1fr; }
+    form{ padding:28px; }
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink);
+    color:#6B7E72;
+    padding:36px 0;
+    border-top:1px solid var(--surface-dark);
+  }
+  .footer-wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13px;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .footer-wrap .mono{ font-size:11.5px; }
+
+  ::selection{ background:var(--amber); color:var(--ink); }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="logo">
+      <svg class="mark" viewBox="0 0 26 26" fill="none">
+        <path d="M13 24C13 24 8 17 8 11C8 7.5 10 4 13 2C16 4 18 7.5 18 11C18 17 13 24 13 24Z" stroke="#C2742C" stroke-width="1.6"/>
+        <path d="M13 24V14" stroke="#C2742C" stroke-width="1.6"/>
+      </svg>
+      Harvi Biogenics
+    </a>
+    <div class="navlinks">
+      <a href="#products">Products</a>
+      <a href="#process">Process</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Request Quote</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0;">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Cordyceps Export · Est. Global Supply</p>
+        <h1>Cordyceps, <em>exported</em> with proof.</h1>
+        <p>Harvi Biogenics supplies raw, extract, and finished-capsule cordyceps to manufacturers, distributors, and nutraceutical buyers worldwide — every shipment backed by a certificate of analysis and full export documentation.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Request a Quote</a>
+          <a href="#products" class="btn-secondary">View Product Specs</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- botanical-style line illustration of cordyceps fruiting bodies -->
+          <ellipse cx="210" cy="490" rx="150" ry="14" fill="#16241D"/>
+          <!-- stalk 1 -->
+          <path d="M150 480 C148 420 156 360 152 300 C149 260 158 220 170 190 C178 168 176 148 168 130" stroke="#D98A3D" stroke-width="2.2" fill="none"/>
+          <path d="M168 130 C178 118 196 116 206 126 C214 134 212 150 200 158 C186 166 168 158 168 130Z" stroke="#D98A3D" stroke-width="2.2" fill="#C2742C" fill-opacity="0.18"/>
+          <!-- stalk 2 -->
+          <path d="M210 482 C214 430 206 380 214 330 C220 296 212 260 222 230 C229 208 226 184 236 162" stroke="#D98A3D" stroke-width="2.2" fill="none"/>
+          <path d="M236 162 C242 146 262 140 274 152 C284 162 280 180 266 188 C250 196 234 188 236 162Z" stroke="#D98A3D" stroke-width="2.2" fill="#C2742C" fill-opacity="0.18"/>
+          <!-- stalk 3 (shorter, front) -->
+          <path d="M258 478 C262 440 256 404 264 368 C269 344 264 318 272 296" stroke="#D98A3D" stroke-width="2" fill="none" opacity="0.85"/>
+          <path d="M272 296 C277 284 292 280 300 290 C306 298 302 312 290 316 C278 320 270 312 272 296Z" stroke="#D98A3D" stroke-width="2" fill="#C2742C" fill-opacity="0.14" opacity="0.85"/>
+          <!-- texture flecks on heads -->
+          <g stroke="#D98A3D" stroke-width="1" opacity="0.6">
+            <path d="M178 134 L184 142"/>
+            <path d="M188 128 L194 138"/>
+            <path d="M198 132 L202 142"/>
+            <path d="M246 156 L252 166"/>
+            <path d="M256 150 L262 162"/>
+            <path d="M280 294 L286 302"/>
+          </g>
+          <!-- ground line -->
+          <path d="M60 480 C140 470 280 470 360 480" stroke="#2A3A32" stroke-width="1.5" fill="none"/>
+          <!-- annotation ticks, field-guide style -->
+          <g stroke="#5C6F62" stroke-width="1" opacity="0.5">
+            <line x1="40" y1="160" x2="60" y2="160"/>
+            <line x1="40" y1="160" x2="40" y2="440"/>
+            <line x1="40" y1="440" x2="60" y2="440"/>
+          </g>
+          <text x="20" y="305" fill="#5C6F62" font-family="JetBrains Mono, monospace" font-size="11" transform="rotate(-90 20 305)" opacity="0.7">FRUITING BODY HEIGHT</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERT STRIP -->
+  <div class="strip">
+    <div class="strip-track">
+      <span>ISO 22000 Certified</span>
+      <span>HACCP Compliant</span>
+      <span>Batch-Level COA</span>
+      <span>Organic-Sourced Raw Material</span>
+      <span>Phytosanitary Export Docs</span>
+      <span>Heavy Metal &amp; Pesticide Tested</span>
+      <span>ISO 22000 Certified</span>
+      <span>HACCP Compliant</span>
+      <span>Batch-Level COA</span>
+      <span>Organic-Sourced Raw Material</span>
+      <span>Phytosanitary Export Docs</span>
+      <span>Heavy Metal &amp; Pesticide Tested</span>
+    </div>
+  </div>
+
+  <!-- PRODUCTS / SPECIMEN PLATES -->
+  <section id="products">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Product Range</p>
+        <h2>Three forms, one specimen standard</h2>
+        <p>Every form we export is sourced, tested, and documented to the same standard — so what arrives at your facility matches exactly what was on the spec sheet.</p>
+      </div>
+
+      <div class="specimens">
+
+        <div class="specimen">
+          <div class="specimen-art">
+            <svg viewBox="0 0 140 130" fill="none">
+              <path d="M50 122 C48 95 53 70 50 50 C48 35 53 22 60 14" stroke="#C2742C" stroke-width="2"/>
+              <path d="M60 14 C66 6 78 5 84 13 C89 20 86 31 76 35 C65 39 58 31 60 14Z" stroke="#C2742C" stroke-width="2" fill="#C2742C" fill-opacity="0.16"/>
+              <path d="M85 124 C87 100 82 78 88 58 C92 44 88 30 94 18" stroke="#C2742C" stroke-width="1.8" opacity="0.8"/>
+              <path d="M94 18 C99 11 110 9 116 16 C120 22 117 32 108 35 C98 38 92 32 94 18Z" stroke="#C2742C" stroke-width="1.8" fill="#C2742C" fill-opacity="0.12" opacity="0.8"/>
+              <path d="M20 126 C60 119 95 119 125 126" stroke="#D8D2C2" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <p class="specimen-tag">Form 01 — Whole / Dried</p>
+          <h3>Raw Cordyceps</h3>
+          <p class="latin">Cordyceps militaris &amp; sinensis</p>
+          <div class="spec-sheet">
+            <div class="spec-row"><span>Moisture</span><b>≤ 12%</b></div>
+            <div class="spec-row"><span>Cordycepin</span><b>≥ 0.5%</b></div>
+            <div class="spec-row"><span>Format</span><b>Whole, sliced, sorted grades</b></div>
+            <div class="spec-row"><span>MOQ</span><b>25 kg</b></div>
+            <div class="spec-row"><span>COA</span><b>Per batch</b></div>
+          </div>
+        </div>
+
+        <div class="specimen">
+          <div class="specimen-art">
+            <svg viewBox="0 0 140 130" fill="none">
+              <circle cx="70" cy="70" r="46" stroke="#C2742C" stroke-width="1.6" stroke-dasharray="2 4"/>
+              <circle cx="55" cy="58" r="5" fill="#C2742C" fill-opacity="0.7"/>
+              <circle cx="78" cy="50" r="4" fill="#C2742C" fill-opacity="0.55"/>
+              <circle cx="88" cy="74" r="6" fill="#C2742C" fill-opacity="0.6"/>
+              <circle cx="62" cy="84" r="4.5" fill="#C2742C" fill-opacity="0.5"/>
+              <circle cx="70" cy="68" r="3" fill="#C2742C" fill-opacity="0.8"/>
+              <circle cx="48" cy="78" r="3.5" fill="#C2742C" fill-opacity="0.45"/>
+            </svg>
+          </div>
+          <p class="specimen-tag">Form 02 — Concentrated</p>
+          <h3>Extract &amp; Powder</h3>
+          <p class="latin">10:1 / 20:1 standardized extract</p>
+          <div class="spec-sheet">
+            <div class="spec-row"><span>Polysaccharides</span><b>≥ 30%</b></div>
+            <div class="spec-row"><span>Cordycepin</span><b>1% – 10% (custom)</b></div>
+            <div class="spec-row"><span>Extraction</span><b>Water / ethanol</b></div>
+            <div class="spec-row"><span>MOQ</span><b>5 kg</b></div>
+            <div class="spec-row"><span>COA</span><b>Per batch</b></div>
+          </div>
+        </div>
+
+        <div class="specimen">
+          <div class="specimen-art">
+            <svg viewBox="0 0 140 130" fill="none">
+              <rect x="48" y="40" width="44" height="20" rx="10" stroke="#C2742C" stroke-width="1.6" fill="#C2742C" fill-opacity="0.14"/>
+              <rect x="48" y="60" width="44" height="20" rx="10" stroke="#C2742C" stroke-width="1.6"/>
+              <line x1="48" y1="60" x2="92" y2="60" stroke="#C2742C" stroke-width="1.2"/>
+              <rect x="48" y="88" width="44" height="20" rx="10" stroke="#C2742C" stroke-width="1.6" fill="#C2742C" fill-opacity="0.14" opacity="0.6"/>
+            </svg>
+          </div>
+          <p class="specimen-tag">Form 03 — Finished Goods</p>
+          <h3>Capsules &amp; Tablets</h3>
+          <p class="latin">Private-label or bulk-fill ready</p>
+          <div class="spec-sheet">
+            <div class="spec-row"><span>Fill weight</span><b>400–600 mg</b></div>
+            <div class="spec-row"><span>Shell</span><b>Gelatin or vegetable</b></div>
+            <div class="spec-row"><span>Labeling</span><b>OEM / private label</b></div>
+            <div class="spec-row"><span>MOQ</span><b>50,000 units</b></div>
+            <div class="spec-row"><span>COA</span><b>Per batch</b></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="process-dark">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">From Cultivation to Container</p>
+        <h2>A five-stage chain, documented at every step</h2>
+      </div>
+      <div class="process-list">
+        <div class="process-step">
+          <span class="process-num">01</span>
+          <h4>Cultivation</h4>
+          <p>Sourced from contracted growers under controlled substrate and climate conditions.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-num">02</span>
+          <h4>Processing</h4>
+          <p>Drying, extraction, or encapsulation depending on the ordered product form.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-num">03</span>
+          <h4>Lab Testing</h4>
+          <p>Potency, moisture, heavy metals, and microbial screening per batch.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-num">04</span>
+          <h4>Export Documentation</h4>
+          <p>COA, phytosanitary certificate, and commercial invoice prepared per shipment.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-num">05</span>
+          <h4>Shipping</h4>
+          <p>Air or sea freight, with cold-chain options for sensitive extract orders.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPACITY -->
+  <section>
+    <div class="wrap">
+      <div class="capacity">
+        <div class="capacity-copy">
+          <p class="eyebrow">Supply Capacity</p>
+          <h2 style="font-size:32px; margin-bottom:20px;">Built for repeat, high-volume orders</h2>
+          <p>We work with manufacturers and distributors who need consistent specification across every shipment — not just the first one. Our grower network and in-house QC are scaled for recurring purchase orders, not one-off lots.</p>
+          <p>Lead times and MOQs flex by product form; extract and powder orders typically move fastest due to standing inventory.</p>
+        </div>
+        <div class="capacity-stats">
+          <div class="stat">
+            <div class="num mono">40T+</div>
+            <div class="label">Annual Export Volume</div>
+          </div>
+          <div class="stat">
+            <div class="num mono">18</div>
+            <div class="label">Countries Served</div>
+          </div>
+          <div class="stat">
+            <div class="num mono">10–25</div>
+            <div class="label">Days Standard Lead Time</div>
+          </div>
+          <div class="stat">
+            <div class="num mono">100%</div>
+            <div class="label">Batches With COA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Compliance</p>
+        <h2>Documentation buyers actually ask for</h2>
+        <p>Every certificate below is available per shipment on request — not just as a logo on a page.</p>
+      </div>
+      <div class="cert-grid">
+        <div class="cert-cell">
+          <div class="code mono">ISO–22000</div>
+          <h4>Food Safety Management</h4>
+          <p>Certified processing and handling facilities.</p>
+        </div>
+        <div class="cert-cell">
+          <div class="code mono">HACCP</div>
+          <h4>Hazard Control</h4>
+          <p>Critical control points monitored at every processing stage.</p>
+        </div>
+        <div class="cert-cell">
+          <div class="code mono">COA</div>
+          <h4>Certificate of Analysis</h4>
+          <p>Independent lab results issued per batch, not per product line.</p>
+        </div>
+        <div class="cert-cell">
+          <div class="code mono">PHYTO</div>
+          <h4>Phytosanitary Certificate</h4>
+          <p>Issued for every export shipment per destination requirements.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <p class="eyebrow">Get In Touch</p>
+        <h2>Request a quote or sample COA</h2>
+        <p>Tell us the product form, volume, and destination — we'll come back with pricing, lead time, and the documentation your import process needs.</p>
+        <div class="contact-detail">
+          <div><span>Email</span>export@harvibiogenics.com</div>
+          <div><span>Phone / WhatsApp</span>+91 98XXX XXXXX</div>
+          <div><span>Office</span>Madurai, Tamil Nadu, India</div>
+        </div>
+      </div>
+
+      <form onsubmit="event.preventDefault(); alert('Thanks — this is a demo form. Connect it to your email or CRM to go live.');">
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" type="text" required>
+          </div>
+          <div class="field">
+            <label for="company">Company</label>
+            <input id="company" type="text" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" required>
+          </div>
+          <div class="field">
+            <label for="country">Destination country</label>
+            <input id="country" type="text">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field full">
+            <label for="product">Product of interest</label>
+            <select id="product">
+              <option>Raw Cordyceps</option>
+              <option>Extract &amp; Powder</option>
+              <option>Capsules &amp; Tablets</option>
+              <option>Mixed / Not sure yet</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field full">
+            <label for="message">Order details</label>
+            <textarea id="message" placeholder="Approximate volume, target spec, timeline..."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Send Inquiry</button>
+        <p class="form-note">We typically respond within 1–2 business days with pricing and a sample COA.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-wrap">
+    <div>© 2026 Harvi Biogenics. All rights reserved.</div>
+    <div class="mono">CORDYCEPS EXPORT · MADURAI, INDIA</div>
+  </div>
+</footer>
+
+</body>
+</html>
